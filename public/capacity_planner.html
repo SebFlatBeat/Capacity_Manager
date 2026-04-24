@@ -275,6 +275,7 @@
                                 <div className="relative">
                                     <input 
                                         id="login-input"
+                                        name="username"
                                         type="text" autoFocus autoComplete="username" autoCapitalize="none" spellCheck="false"
                                         value={credentials.login} 
                                         onChange={e => setCredentials({...credentials, login: e.target.value})}
@@ -289,6 +290,7 @@
                                 <div className="relative">
                                     <input 
                                         id="password-input"
+                                        name="password"
                                         type={showPassword ? "text" : "password"} autoComplete="current-password"
                                         value={credentials.mot_de_passe} 
                                         onChange={e => setCredentials({...credentials, mot_de_passe: e.target.value})}
@@ -333,7 +335,7 @@
 		return <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold border ${variants[variant]} ${className}`}>{children}</span>;
 	};
 
-	const Input = ({ className = "", id, ...props }) => <input id={id} className={`flex h-9 w-full rounded-md border border-[var(--glass-border)] dark:border-slate-700 bg-transparent px-3 py-1 text-sm shadow-sm transition-all placeholder:text-[var(--text-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:border-[var(--accent)] focus-visible:ring-offset-1 dark:focus-visible:ring-offset-slate-900 ${className}`} {...props} />;
+	const Input = ({ className = "", id, name, ...props }) => <input id={id} name={name} className={`flex h-9 w-full rounded-md border border-[var(--glass-border)] dark:border-slate-700 bg-transparent px-3 py-1 text-sm shadow-sm transition-all placeholder:text-[var(--text-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:border-[var(--accent)] focus-visible:ring-offset-1 dark:focus-visible:ring-offset-slate-900 ${className}`} {...props} />;
 
 	/**
      * =========================================================================
@@ -397,12 +399,12 @@
 					<h3 className="text-lg font-bold text-[var(--text-main)] dark:text-white mb-4">Ajouter un Sprint</h3>
 					<form onSubmit={handleSubmit} className="space-y-4">
 						<div className="grid grid-cols-2 gap-4">
-                            <div><label className="block text-sm font-medium text-[var(--text-muted)] dark:text-slate-300" htmlFor="pi-code-input">Code du PI</label><Input id="pi-code-input" type="text" value={formData.pi_code} disabled className="bg-[var(--body-bg)] dark:bg-slate-800 text-[var(--text-muted)] dark:text-[var(--text-muted)]" /></div>
-						    <div><label className="block text-sm font-medium text-[var(--text-muted)] dark:text-slate-300" htmlFor="num-iteration-input">Numéro Itération</label><Input id="num-iteration-input" type="number" min="1" value={formData.numero_iteration} onChange={e => setFormData({...formData, numero_iteration: e.target.value})} required disabled={isArchived} /></div>
+                            <div><label className="block text-sm font-medium text-[var(--text-muted)] dark:text-slate-300" htmlFor="pi-code-input">Code du PI</label><Input id="pi-code-input" name="pi_code" type="text" value={formData.pi_code} disabled className="bg-[var(--body-bg)] dark:bg-slate-800 text-[var(--text-muted)] dark:text-[var(--text-muted)]" /></div>
+						    <div><label className="block text-sm font-medium text-[var(--text-muted)] dark:text-slate-300" htmlFor="num-iteration-input">Numéro Itération</label><Input id="num-iteration-input" name="numero_iteration" type="number" min="1" value={formData.numero_iteration} onChange={e => setFormData({...formData, numero_iteration: e.target.value})} required disabled={isArchived} /></div>
                         </div>
 						<div className="grid grid-cols-2 gap-4">
-							<div><label className="block text-sm font-medium text-[var(--text-muted)] dark:text-slate-300" htmlFor="date-debut-input">Date de début</label><Input id="date-debut-input" type="date" value={formData.date_debut} onChange={e => setFormData({...formData, date_debut: e.target.value})} required className="cursor-pointer dark:color-scheme-dark" disabled={isArchived} /></div>
-							<div><label className="block text-sm font-medium text-[var(--text-muted)] dark:text-slate-300" htmlFor="date-fin-input">Date de fin</label><Input id="date-fin-input" type="date" value={formData.date_fin} onChange={e => setFormData({...formData, date_fin: e.target.value})} required className="cursor-pointer dark:color-scheme-dark" disabled={isArchived} /></div>
+							<div><label className="block text-sm font-medium text-[var(--text-muted)] dark:text-slate-300" htmlFor="date-debut-input">Date de début</label><Input id="date-debut-input" name="date_debut" type="date" value={formData.date_debut} onChange={e => setFormData({...formData, date_debut: e.target.value})} required className="cursor-pointer dark:color-scheme-dark" disabled={isArchived} /></div>
+							<div><label className="block text-sm font-medium text-[var(--text-muted)] dark:text-slate-300" htmlFor="date-fin-input">Date de fin</label><Input id="date-fin-input" name="date_fin" type="date" value={formData.date_fin} onChange={e => setFormData({...formData, date_fin: e.target.value})} required className="cursor-pointer dark:color-scheme-dark" disabled={isArchived} /></div>
 						</div>
                         
                         <div className="bg-[var(--accent-muted)] dark:bg-[var(--accent)]/30 p-4 rounded-lg border border-[var(--glass-border)] dark:border-[var(--glass-border)] flex items-start gap-3">
@@ -1412,6 +1414,7 @@
 									<label htmlFor="ano-input" className="sr-only">Anomalies</label>
 									<input
 										id="ano-input"
+                                        name="ano_input"
 										type="number" min="0" step="0.5" value={currentAnomalies}
 										onChange={(e) => setCurrentAnomalies(e.target.value)} 
 										disabled={!isAppAdmin && user?.role !== 'SM'}
@@ -1670,11 +1673,11 @@
                             <div className="flex flex-wrap items-center gap-4">
                                 <div className="flex-1 min-w-[200px]">
                                     <label className="text-[10px] font-black text-[var(--text-main)] uppercase ml-1" htmlFor="collab-name-input">Nom du collaborateur</label>
-                                    <Input id="collab-name-input" placeholder="ex: TIM" value={newMember.nom} onChange={e => setNewMember({...newMember, nom: e.target.value})} className="bg-[var(--card-bg)] font-bold" autoFocus />
+                                    <Input id="collab-name-input" name="collab_name" placeholder="ex: TIM" value={newMember.nom} onChange={e => setNewMember({...newMember, nom: e.target.value})} className="bg-[var(--card-bg)] font-bold" autoFocus />
                                 </div>
                                 <div>
                                     <label className="text-[10px] font-black text-[var(--text-main)] uppercase ml-1" htmlFor="collab-team-select">Équipe cible</label>
-                                    <select id="collab-team-select" className="w-full h-9 rounded-md border border-[var(--glass-border)] text-sm px-3 font-bold bg-[var(--card-bg)] outline-none focus:ring-2 focus:ring-[var(--accent)]" value={newMember.id_equipe} onChange={e => setNewMember({...newMember, id_equipe: e.target.value})}>
+                                    <select id="collab-team-select" name="collab_team" className="w-full h-9 rounded-md border border-[var(--glass-border)] text-sm px-3 font-bold bg-[var(--card-bg)] outline-none focus:ring-2 focus:ring-[var(--accent)]" value={newMember.id_equipe} onChange={e => setNewMember({...newMember, id_equipe: e.target.value})}>
                                         <option value="">Choisir...</option>
                                         {teams.filter(t => isAppAdmin || user?.equipes_ids?.includes(Number(t.db_id))).length > 1 && (
                                             <option value={teams.filter(t => isAppAdmin || user?.equipes_ids?.includes(Number(t.db_id))).map(t => t.db_id).join(',')} className="font-black text-[var(--accent)] bg-[var(--accent-muted)]">
@@ -1689,14 +1692,14 @@
                                 </div>
                                 <div>
                                     <label className="text-[10px] font-black text-[var(--text-main)] uppercase ml-1" htmlFor="collab-role-select">Rôle</label>
-                                    <select id="collab-role-select" className="w-full h-9 rounded-md border border-[var(--glass-border)] text-sm px-3 font-bold bg-[var(--card-bg)]" value={newMember.role} onChange={e => setNewMember({...newMember, role: e.target.value})}>
+                                    <select id="collab-role-select" name="collab_role" className="w-full h-9 rounded-md border border-[var(--glass-border)] text-sm px-3 font-bold bg-[var(--card-bg)]" value={newMember.role} onChange={e => setNewMember({...newMember, role: e.target.value})}>
                                         <option>Dev</option><option>PO</option><option>PPO</option><option>SM</option><option>RT</option>
                                     </select>
                                 </div>
 
                                 <div>
                                     <label className="text-[10px] font-black text-[var(--text-main)] uppercase ml-1" htmlFor="collab-country-select">Pays</label>
-                                    <select id="collab-country-select" className="w-full h-9 rounded-md border border-[var(--glass-border)] text-sm px-3 font-bold bg-[var(--card-bg)]" value={newMember.id_pays} onChange={e => setNewMember({...newMember, id_pays: Number(e.target.value)})}>
+                                    <select id="collab-country-select" name="collab_country" className="w-full h-9 rounded-md border border-[var(--glass-border)] text-sm px-3 font-bold bg-[var(--card-bg)]" value={newMember.id_pays} onChange={e => setNewMember({...newMember, id_pays: Number(e.target.value)})}>
                                         <option value={1}>France</option><option value={2}>Valence</option><option value={3}>Murcie</option>
                                     </select>
                                 </div>
@@ -1796,6 +1799,7 @@
                                                                                 <label htmlFor={`tra-input-${m.id}-${iter}`} className="sr-only">Semaines TRA</label>
                                                                                 <input
                                                                                     id={`tra-input-${m.id}-${iter}`}
+                                                                                    name={`tra_input_${m.id}_${iter}`}
                                                                                     type="number" step="0.5" min="0" max="3"
                                                                                     value={rawTra}
                                                                                     disabled={!canEditThisMember}
@@ -2004,6 +2008,7 @@
                                                 <div className="flex items-baseline gap-1 mt-0.5">
 												<input 
                                                         id={`load-${team.id}`} 
+                                                        name={`load_${team.id}`}
                                                         type="number" min="0" step="0.5"
                                                         value={Number(team.committedLoad || 0)} 
                                                         disabled={!canAdminTeam}
@@ -2035,6 +2040,7 @@
                                                         <div className="flex items-baseline gap-1">
                                                             <input 
                                                                 id={`realise-${team.id}`} 
+                                                                name={`realise_${team.id}`}
                                                                 type="number" min="0" step="0.5"
                                                                 value={Number(team.realise || 0)} 
                                                                 disabled={!canAdminTeam}
@@ -2108,6 +2114,7 @@
                                                                             <label htmlFor={`abs-input-${team.id}-${m.id}-${iter}`} className="sr-only">Absences</label>
                                                                             <input
                                                                                 id={`abs-input-${team.id}-${m.id}-${iter}`}
+                                                                                name={`abs_input_${team.id}_${m.id}_${iter}`}
                                                                                 type="number" step="0.5" min="0" value={rawAbs} disabled={disableAbs} title="Absences"
                                                                                 onChange={(e) => { if (!e.target.value.includes('-')) handleSprintDataChange(team.id, m.id, iter, 'absences', e.target.value); }} 
                                                                                 onBlur={(e) => { const finalVal = Math.max(0, Number(e.target.value) || 0); handleSprintDataChange(team.id, m.id, iter, 'absences', finalVal); saveSprintDataToDB(m.db_id, iter, finalVal, Number(m.mco?.[iter] || 0)); }} 
@@ -2256,7 +2263,7 @@
 						<div className="flex flex-col md:flex-row items-end gap-4">
 							<div className="flex-1 w-full">
 								<label className="block text-sm font-bold text-[var(--text-main)] mb-1" htmlFor="new-pi-input">Créer un nouveau Program Increment (Actif)</label>
-								<Input id="new-pi-input" placeholder="Ex: 2026.3" value={newPiNameInput} onChange={e => setNewPiNameInput(e.target.value)} className="bg-[var(--card-bg)]" />
+								<Input id="new-pi-input" name="new_pi_input" placeholder="Ex: 2026.3" value={newPiNameInput} onChange={e => setNewPiNameInput(e.target.value)} className="bg-[var(--card-bg)]" />
 							</div>
 							<button onClick={() => handleCreatePI(newPiNameInput)} className="w-full md:w-auto bg-[var(--accent)] hover:bg-[var(--accent)] text-white font-bold py-1.5 px-6 rounded-md h-9 shadow-sm transition-colors">
                                 <i className="fa-solid fa-plus mr-2"></i>Créer ce PI
@@ -2277,22 +2284,22 @@
                                 <div className="grid grid-cols-2 gap-4">
                                     <div>
                                         <label className="block text-xs font-bold text-[var(--text-muted)] uppercase tracking-wider mb-1" htmlFor="pi-start-date">Date de début</label>
-                                        <Input id="pi-start-date" type="date" value={piConfig.startDate || ''} onChange={(e) => setPiConfig({...piConfig, startDate: e.target.value})} className="font-bold text-[var(--text-muted)] cursor-pointer" />
+                                        <Input id="pi-start-date" name="pi_start_date" type="date" value={piConfig.startDate || ''} onChange={(e) => setPiConfig({...piConfig, startDate: e.target.value})} className="font-bold text-[var(--text-muted)] cursor-pointer" />
                                     </div>
                                     <div>
                                         <label className="block text-xs font-bold text-[var(--text-muted)] uppercase tracking-wider mb-1" htmlFor="pi-end-date">Date de fin</label>
-                                        <Input id="pi-end-date" type="date" value={piConfig.endDate || ''} onChange={(e) => setPiConfig({...piConfig, endDate: e.target.value})} className="font-bold text-[var(--text-muted)] cursor-pointer" />
+                                        <Input id="pi-end-date" name="pi_end_date" type="date" value={piConfig.endDate || ''} onChange={(e) => setPiConfig({...piConfig, endDate: e.target.value})} className="font-bold text-[var(--text-muted)] cursor-pointer" />
                                     </div>
                                 </div>
 
                                 <div className="grid grid-cols-2 gap-4">
                                     <div>
                                         <label className="block text-xs font-bold text-[var(--text-muted)] uppercase tracking-wider mb-1" htmlFor="pi-iterations">Nombre d'itérations</label>
-                                        <Input id="pi-iterations" type="number" value={Number(piConfig.iterations || 4)} onChange={(e) => setPiConfig({...piConfig, iterations: Number(e.target.value)})} className="font-bold text-[var(--text-muted)]" />
+                                        <Input id="pi-iterations" name="pi_iterations" type="number" value={Number(piConfig.iterations || 4)} onChange={(e) => setPiConfig({...piConfig, iterations: Number(e.target.value)})} className="font-bold text-[var(--text-muted)]" />
                                     </div>
                                     <div>
                                         <label className="block text-xs font-bold text-[var(--text-muted)] uppercase tracking-wider mb-1" htmlFor="pi-days-per-iteration">Jours / itération</label>
-                                        <Input id="pi-days-per-iteration" type="number" value={Number(piConfig.daysPerIteration || 15)} onChange={(e) => setPiConfig({...piConfig, daysPerIteration: Number(e.target.value)})} className="font-bold text-[var(--text-muted)]" />
+                                        <Input id="pi-days-per-iteration" name="pi_days_per_iteration" type="number" value={Number(piConfig.daysPerIteration || 15)} onChange={(e) => setPiConfig({...piConfig, daysPerIteration: Number(e.target.value)})} className="font-bold text-[var(--text-muted)]" />
                                     </div>
                                 </div>
 
@@ -2314,6 +2321,7 @@
 												<div className="flex flex-col items-end">
 													<Input 
 														id={`velocity-${team.id}`}
+                                                        name={`velocity_${team.id}`}
                                                         type="number" step="0.01" inputMode="decimal"
                                                         className="w-24 text-right font-black text-[var(--accent)] bg-[var(--card-bg)] shadow-inner" 
 														value={Number(team.velocityFactor || 0.46)} 
@@ -2364,11 +2372,11 @@
 								<div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
 									<div>
 										<label className="text-[10px] font-black text-[var(--text-muted)] uppercase ml-1 mb-1 block" htmlFor="holiday-date-input">Date</label>
-										<Input id="holiday-date-input" type="date" value={newHoliday.date} onChange={e => setNewHoliday({...newHoliday, date: e.target.value})} required className="bg-[var(--card-bg)] cursor-pointer font-bold text-[var(--text-muted)]" />
+										<Input id="holiday-date-input" name="holiday_date_input" type="date" value={newHoliday.date} onChange={e => setNewHoliday({...newHoliday, date: e.target.value})} required className="bg-[var(--card-bg)] cursor-pointer font-bold text-[var(--text-muted)]" />
 									</div>
 									<div>
 										<label className="text-[10px] font-black text-[var(--text-muted)] uppercase ml-1 mb-1 block" htmlFor="holiday-name-input">Nom du jour</label>
-										<Input id="holiday-name-input" placeholder="ex: Lundi de Pâques" value={newHoliday.name} onChange={e => setNewHoliday({...newHoliday, name: e.target.value})} required className="bg-[var(--card-bg)] font-bold text-[var(--text-muted)]" />
+										<Input id="holiday-name-input" name="holiday_name_input" placeholder="ex: Lundi de Pâques" value={newHoliday.name} onChange={e => setNewHoliday({...newHoliday, name: e.target.value})} required className="bg-[var(--card-bg)] font-bold text-[var(--text-muted)]" />
 									</div>
 									<div>
 										<label className="text-[10px] font-black text-[var(--text-muted)] uppercase ml-1 mb-1 block" htmlFor="holiday-country-select">Pays / Périmètre</label>
@@ -2376,7 +2384,7 @@
 											<div className="absolute left-3 z-10 flex items-center pointer-events-none">
 												{newHoliday.id_pays === 0 ? <span className="text-xs">🌍</span> : <img src={getCountryFlagUrl(newHoliday.country)} alt="" className="w-4 h-auto rounded-sm shadow-xs" onError={(e) => e.target.style.display='none'} />}
 											</div>
-											<select id="holiday-country-select" className="w-full h-9 pl-9 pr-3 rounded-md border border-[var(--glass-border)] text-sm bg-[var(--card-bg)] outline-none font-bold text-[var(--text-muted)] focus-visible:ring-2 focus-visible:ring-emerald-600 transition-all shadow-sm"
+											<select id="holiday-country-select" name="holiday_country_select" className="w-full h-9 pl-9 pr-3 rounded-md border border-[var(--glass-border)] text-sm bg-[var(--card-bg)] outline-none font-bold text-[var(--text-muted)] focus-visible:ring-2 focus-visible:ring-emerald-600 transition-all shadow-sm"
                                                     value={newHoliday.id_pays} 
                                                     onChange={e => { 
                                                         const selectedId = Number(e.target.value); 
@@ -2470,49 +2478,49 @@
                                 
                                 <div className="col-span-2 md:col-span-1 lg:col-span-1">
                                     <label className="text-[10px] font-black uppercase text-[var(--text-muted)] ml-1 mb-1 block" htmlFor="hist-pi">Code PI</label>
-                                    <Input id="hist-pi" placeholder="2026.1" value={newHist.pi} onChange={e => setNewHist({...newHist, pi: e.target.value})} className="bg-[var(--card-bg)] font-bold text-[var(--text-main)] shadow-sm border-[var(--glass-border)]" />
+                                    <Input id="hist-pi" name="hist_pi" placeholder="2026.1" value={newHist.pi} onChange={e => setNewHist({...newHist, pi: e.target.value})} className="bg-[var(--card-bg)] font-bold text-[var(--text-main)] shadow-sm border-[var(--glass-border)]" />
                                 </div>
                                 <div className="col-span-2 md:col-span-1 lg:col-span-1">
                                     <label className="text-[10px] font-black uppercase text-[var(--text-muted)] ml-1 mb-1 block" htmlFor="hist-ordre">Ordre</label>
-                                    <Input id="hist-ordre" type="number" placeholder="1" value={newHist.ordre} onChange={e => setNewHist({...newHist, ordre: e.target.value})} className="bg-[var(--card-bg)] font-bold text-[var(--text-main)] shadow-sm border-[var(--glass-border)]" />
+                                    <Input id="hist-ordre" name="hist_ordre" type="number" placeholder="1" value={newHist.ordre} onChange={e => setNewHist({...newHist, ordre: e.target.value})} className="bg-[var(--card-bg)] font-bold text-[var(--text-main)] shadow-sm border-[var(--glass-border)]" />
                                 </div>
                                 <div className="col-span-2 md:col-span-1 lg:col-span-1">
                                     <label className="text-[10px] font-black uppercase text-[var(--text-main)] ml-1 mb-1 block" htmlFor="hist-total">Total PI</label>
-                                    <Input id="hist-total" type="number" value={newHist.total} onChange={e => setNewHist({...newHist, total: e.target.value})} className="bg-slate-800 text-white font-black border-slate-800 shadow-sm" />
+                                    <Input id="hist-total" name="hist_total" type="number" value={newHist.total} onChange={e => setNewHist({...newHist, total: e.target.value})} className="bg-slate-800 text-white font-black border-slate-800 shadow-sm" />
                                 </div>
                                 
                                 <div className="w-px h-10 bg-[var(--glass-border)] hidden lg:block justify-self-center"></div>
 
                                 <div className="col-span-2 md:col-span-1 lg:col-span-1">
                                     <label className="text-[10px] font-black uppercase text-[var(--accent)] ml-1 mb-1 block" htmlFor="hist-build">Build Glob.</label>
-                                    <Input id="hist-build" type="number" value={newHist.build} onChange={e => setNewHist({...newHist, build: e.target.value})} className="bg-[var(--card-bg)] font-bold text-[var(--text-main)] shadow-sm border-b-[2px] border-b-[var(--accent)] rounded-b-none focus:ring-0 focus:border-[var(--accent)]" />
+                                    <Input id="hist-build" name="hist_build" type="number" value={newHist.build} onChange={e => setNewHist({...newHist, build: e.target.value})} className="bg-[var(--card-bg)] font-bold text-[var(--text-main)] shadow-sm border-b-[2px] border-b-[var(--accent)] rounded-b-none focus:ring-0 focus:border-[var(--accent)]" />
                                 </div>
                                 <div className="col-span-2 md:col-span-1 lg:col-span-1">
                                     <label className="text-[10px] font-black uppercase text-purple-600 ml-1 mb-1 block" htmlFor="hist-mco">MCO</label>
-                                    <Input id="hist-mco" type="number" value={newHist.mco} onChange={e => setNewHist({...newHist, mco: e.target.value})} className="bg-[var(--card-bg)] font-bold text-purple-800 shadow-sm border-b-[2px] border-b-purple-500 rounded-b-none focus:ring-0 focus:border-purple-700" />
+                                    <Input id="hist-mco" name="hist_mco" type="number" value={newHist.mco} onChange={e => setNewHist({...newHist, mco: e.target.value})} className="bg-[var(--card-bg)] font-bold text-purple-800 shadow-sm border-b-[2px] border-b-purple-500 rounded-b-none focus:ring-0 focus:border-purple-700" />
                                 </div>
                                 <div className="col-span-2 md:col-span-1 lg:col-span-1">
                                     <label className="text-[10px] font-black uppercase text-amber-600 ml-1 mb-1 block" htmlFor="hist-tra">TRA</label>
-                                    <Input id="hist-tra" type="number" value={newHist.tra} onChange={e => setNewHist({...newHist, tra: e.target.value})} className="bg-[var(--card-bg)] font-bold text-amber-800 shadow-sm border-b-[2px] border-b-amber-500 rounded-b-none focus:ring-0 focus:border-amber-700" />
+                                    <Input id="hist-tra" name="hist_tra" type="number" value={newHist.tra} onChange={e => setNewHist({...newHist, tra: e.target.value})} className="bg-[var(--card-bg)] font-bold text-amber-800 shadow-sm border-b-[2px] border-b-amber-500 rounded-b-none focus:ring-0 focus:border-amber-700" />
                                 </div>
                                 <div className="col-span-2 md:col-span-1 lg:col-span-1">
                                     <label className="text-[10px] font-black uppercase text-red-600 ml-1 mb-1 block" htmlFor="hist-anomalies">Ano. Build</label>
-                                    <Input id="hist-anomalies" type="number" value={newHist.anomalies} onChange={e => setNewHist({...newHist, anomalies: e.target.value})} className="bg-[var(--card-bg)] font-bold text-red-800 shadow-sm border-b-[2px] border-b-red-500 rounded-b-none focus:ring-0 focus:border-red-700" />
+                                    <Input id="hist-anomalies" name="hist_anomalies" type="number" value={newHist.anomalies} onChange={e => setNewHist({...newHist, anomalies: e.target.value})} className="bg-[var(--card-bg)] font-bold text-red-800 shadow-sm border-b-[2px] border-b-red-500 rounded-b-none focus:ring-0 focus:border-red-700" />
                                 </div>
 
                                 <div className="w-px h-10 bg-[var(--glass-border)] hidden lg:block justify-self-center"></div>
                                 
                                 <div className="col-span-2 md:col-span-1 lg:col-span-1">
                                     <label className="text-[10px] font-black uppercase text-[var(--text-muted)] ml-1 mb-1 block" title="Juste le Build" htmlFor="hist-apollo">Apollo (B)</label>
-                                    <Input id="hist-apollo" type="number" value={newHist.apollo} onChange={e => setNewHist({...newHist, apollo: e.target.value})} className="bg-[var(--card-bg)] font-bold text-[var(--text-muted)] shadow-sm border-[var(--glass-border)]" />
+                                    <Input id="hist-apollo" name="hist_apollo" type="number" value={newHist.apollo} onChange={e => setNewHist({...newHist, apollo: e.target.value})} className="bg-[var(--card-bg)] font-bold text-[var(--text-muted)] shadow-sm border-[var(--glass-border)]" />
                                 </div>
                                 <div className="col-span-2 md:col-span-1 lg:col-span-1">
                                     <label className="text-[10px] font-black uppercase text-[var(--text-muted)] ml-1 mb-1 block" title="Juste le Build" htmlFor="hist-disco">Disco (B)</label>
-                                    <Input id="hist-disco" type="number" value={newHist.disco} onChange={e => setNewHist({...newHist, disco: e.target.value})} className="bg-[var(--card-bg)] font-bold text-[var(--text-muted)] shadow-sm border-[var(--glass-border)]" />
+                                    <Input id="hist-disco" name="hist_disco" type="number" value={newHist.disco} onChange={e => setNewHist({...newHist, disco: e.target.value})} className="bg-[var(--card-bg)] font-bold text-[var(--text-muted)] shadow-sm border-[var(--glass-border)]" />
                                 </div>
                                 <div className="col-span-2 md:col-span-1 lg:col-span-1">
                                     <label className="text-[10px] font-black uppercase text-pink-600 ml-1 mb-1 block" title="MCO + TRA + Build" htmlFor="hist-allstars">All Stars</label>
-                                    <Input id="hist-allstars" type="number" value={newHist.allstars} onChange={e => setNewHist({...newHist, allstars: e.target.value})} className="bg-[var(--card-bg)] font-bold text-pink-800 shadow-sm border-b-[2px] border-b-pink-500 rounded-b-none focus:ring-0 focus:border-pink-700" />
+                                    <Input id="hist-allstars" name="hist_allstars" type="number" value={newHist.allstars} onChange={e => setNewHist({...newHist, allstars: e.target.value})} className="bg-[var(--card-bg)] font-bold text-pink-800 shadow-sm border-b-[2px] border-b-pink-500 rounded-b-none focus:ring-0 focus:border-pink-700" />
                                 </div>
                             </div>
 
@@ -2645,6 +2653,7 @@
                                                  <div className="flex gap-2 p-1 bg-[var(--body-bg)] rounded-xl border border-[var(--glass-border)]">
                                                      <input 
                                                          type="text" 
+                                                         name="new_pi_quick_input"
                                                          placeholder="Nouveau PI (ex: 2026.3)..."
                                                          value={newPiNameInput}
                                                          onChange={(e) => setNewPiNameInput(e.target.value)}
