@@ -1189,6 +1189,27 @@
 
 		const roundToNearestHalf = (num) => { const n = safeNum(num, 0); return Math.round(n * 2) / 2; };
 		
+        const saveTeamCapacityToDB = useCallback((id_equipe, pi_code, points_mco, points_tnr) => {
+            const payload = {
+                id_equipe,
+                pi_code,
+                points_mco,
+                points_tnr
+            };
+            fetch('../api/api_update_capacite_equipe.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.status !== 'success') {
+                    // Optionnel: afficher un toast d'erreur discret
+                    console.error("Erreur sauvegarde capacité équipe:", data.message);
+                }
+            })
+            .catch(err => console.error("Erreur réseau sauvegarde capacité:", err));
+        }, []);
 		/**
 		 * ---------------------------------------------------------------------
 		 * 4. MOTEUR CAPACITAIRE (CALCUL DE L'OFFRE HUMAINE)
@@ -1250,13 +1271,18 @@
                     return String(a.name).localeCompare(String(b.name));
                 });
 
+                // Appel de la sauvegarde ici
+                if (team.db_id && activePI) {
+                    saveTeamCapacityToDB(team.db_id, activePI, totalMcoCapacity, totalTraCapacity);
+                }
+
 				return { 
                     ...team, members: sortedMembers, totalCapacity, totalMcoCapacity, totalTraCapacity, sprintTotals, mcoSprintTotals, 
                     isOverload: committedLoadSafe > totalCapacity, 
                     engagementRate: totalCapacity > 0 ? Math.round((committedLoadSafe / totalCapacity) * 100) : 0 
                 };
 			});
-		}, [teams, piConfig, currentPiSprints, holidays, safeNum]);
+		}, [teams, piConfig, currentPiSprints, holidays, safeNum, activePI, saveTeamCapacityToDB]);
 
 		/**
 		 * ---------------------------------------------------------------------
